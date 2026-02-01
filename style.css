@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+/* --- GLOBAL RESET & DARK THEME --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* The Pink/Purple/Blue/Black Gradient Background */
+    background: linear-gradient(135deg, #2b0042, #1a0b2e, #001f3f, #0d0d0d);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #fff;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    margin: 0 15px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* --- FORM CARD (Glassmorphism) --- */
+.form-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.75); 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    display: none; /* Hidden by default */
+}
+
+/* Class to show the active form */
+.form-box.active {
+    display: block;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2, h1 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 25px;
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255,255,255,0.3);
+}
+
+/* --- INPUTS --- */
+input,
+select {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    outline: none;
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: #bbb;
+}
+
+input:focus, select:focus {
+    border-color: #7494ec;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+option {
+    background: #333;
+    color: #fff;
+}
+
+/* --- CAPTCHA SPECIFIC --- */
+.captcha-box {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.captcha-box img {
+    border-radius: 6px;
+    cursor: pointer;
+    width: 60%;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.captcha-box input {
+    margin-bottom: 0;
+    width: 40%;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+/* --- PASSWORD VALIDATION MESSAGE --- */
+#pass-message {
+    display: block;
+    font-size: 12px;
+    margin-top: -10px;
+    margin-bottom: 15px;
+    text-align: left;
+    color: #ff6b6b;
+    transition: 0.3s;
+}
+
+#pass-message.valid {
+    color: #51cf66;
+}
+
+/* --- BUTTONS --- */
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #5c6bc0, #8e44ad);
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 15px;
+    transition: 0.4s;
+    box-shadow: 0 4px 15px rgba(92, 107, 192, 0.4);
+}
+
+button:hover {
+    background: linear-gradient(90deg, #4b59a6, #732d91);
+    transform: scale(1.02);
+}
+
+button:disabled {
+    background: #555;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* --- LINKS & TEXT --- */
+p {
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 10px;
+    color: #ddd;
+}
+
+p a {
+    color: #a29bfe;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+p a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.error-message {
+    padding: 10px;
+    background: rgba(220, 53, 69, 0.2);
+    border: 1px solid #dc3545;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #ff8787;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* --- SOCIAL ICONS --- */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: 18px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+/* --- FAQ SECTION SPECIFIC (UPDATED) --- */
+.faq-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    margin-bottom: 10px;
+    padding: 15px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+/* The clickable question part */
+.faq-question {
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer; /* Makes it look clickable */
+    user-select: none; /* Prevents text selection while clicking */
+}
+
+/* The arrow icon */
+.faq-question i {
+    transition: transform 0.3s ease;
+}
+
+/* The answer part - HIDDEN by default */
+.faq-answer {
+    font-size: 13px;
+    color: #ccc;
+    line-height: 1.4;
+    margin-top: 10px;
+    display: none; /* Key change: Hide answer initially */
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 10px;
+}
+
+/* --- FAQ TOGGLE STATES (Added) --- */
+/* When .faq-item has class 'open', show the answer */
+.faq-item.open .faq-answer {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+/* When .faq-item has class 'open', rotate the arrow */
+.faq-item.open .faq-question i {
+    transform: rotate(180deg);
+}
+
+/* Optional: Slight highlight when open */
+.faq-item.open {
+    background: rgba(255,255,255,0.1);
+    border-color: #a29bfe;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.back-btn {
+    background: transparent;
+    border: 1px solid #fff;
+    width: auto;
+    padding: 5px 15px;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+.back-btn:hover {
+    background: rgba(255,255,255,0.1);
+    transform: none;
+}
+
+/* --- DASHBOARD STYLES (Admin/User Page) --- */
+.box {
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.box span {
+    color: #a29bfe;
+    font-weight: bold;
+}
